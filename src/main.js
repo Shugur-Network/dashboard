@@ -389,7 +389,7 @@ async function initializeRelayNodes() {
 
 function createRelayNodeElement(node) {
     const div = document.createElement('div')
-    div.className = 'bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-md transition-shadow'
+    div.className = 'bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow'
     div.id = `relay-${node.id}`
     
     // Show additional info for discovered nodes - remove nodeId display
@@ -401,40 +401,40 @@ function createRelayNodeElement(node) {
     div.innerHTML = `
         <div class="flex items-start justify-between mb-4">
             <div>
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">${nodeTitle}</h3>
-                <p class="text-xs text-gray-600 dark:text-gray-400" id="location-${node.id}">${node.location || 'Unknown Location'}</p>
+                <h3 class="text-lg font-semibold text-gray-900 mb-1">${nodeTitle}</h3>
+                <p class="text-xs text-gray-600" id="location-${node.id}">${node.location || 'Unknown Location'}</p>
             </div>
             <span class="status-badge ${statusBadgeClass}" id="status-${node.id}">${statusText}</span>
         </div>
         
         <div class="grid grid-cols-2 gap-4 mb-4">
             <div class="text-center">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white" id="connections-${node.id}">--</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Connections</p>
+                <p class="text-2xl font-bold text-gray-900" id="connections-${node.id}">--</p>
+                <p class="text-xs text-gray-500">Connections</p>
             </div>
             <div class="text-center">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white" id="messages-${node.id}">--</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Requests</p>
+                <p class="text-2xl font-bold text-gray-900" id="messages-${node.id}">--</p>
+                <p class="text-xs text-gray-500">Requests</p>
             </div>
         </div>
         
         <div class="space-y-3">
             <div class="flex justify-between text-sm">
-                <span class="text-gray-500 dark:text-gray-400">Load</span>
-                <span class="font-medium text-gray-900 dark:text-white" id="load-${node.id}">--</span>
+                <span class="text-gray-500">Load</span>
+                <span class="font-medium text-gray-900" id="load-${node.id}">--</span>
             </div>
             <div class="progress-bar">
                 <div class="progress-fill" id="load-bar-${node.id}" style="width: 0%"></div>
             </div>
             
             <div class="flex justify-between text-sm">
-                <span class="text-gray-500 dark:text-gray-400">Response Time</span>
-                <span class="font-medium text-gray-900 dark:text-white" id="response-${node.id}">--</span>
+                <span class="text-gray-500">Response Time</span>
+                <span class="font-medium text-gray-900" id="response-${node.id}">--</span>
             </div>
             
             <div class="flex justify-between text-sm">
-                <span class="text-gray-500 dark:text-gray-400">Uptime</span>
-                <span class="font-medium text-gray-900 dark:text-white" id="uptime-${node.id}">--</span>
+                <span class="text-gray-500">Uptime</span>
+                <span class="font-medium text-gray-900" id="uptime-${node.id}">--</span>
             </div>
         </div>
     `
@@ -1499,13 +1499,12 @@ function updateFooterRelayList() {
     // Generate footer relay list
     container.innerHTML = displayedRelays.map(relay => {
         const nodeId = relay.name || relay.id
-        // Check if nodeId already contains .shugur.net, if not add it
-        const endpoint = nodeId.includes('.shugur.net') ? `wss://${nodeId}` : `wss://${nodeId}.shugur.net`
+        const endpoint = relay.url || (nodeId.includes('.shugur.net') ? `wss://${nodeId}` : `wss://${nodeId}.shugur.net`);
         const location = relay.location || getLocationFromId(relay.id)
         
         return `
             <div>
-                <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded text-blue-600 dark:text-blue-400">${endpoint}</code>
+                <code class="bg-gray-100 px-1 rounded text-blue-600">${endpoint}</code>
                 <span class="text-gray-500 ml-2">(${location})</span>
             </div>
         `
@@ -1547,10 +1546,10 @@ function getLocationFromId(id) {
 
 function getStatusColor(status) {
     switch(status) {
-        case 'online': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-        case 'idle': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
-        case 'connecting': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-        default: return 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
+        case 'online': return 'bg-green-100 text-green-800'
+        case 'idle': return 'bg-yellow-100 text-yellow-800'
+        case 'connecting': return 'bg-blue-100 text-blue-800'
+        default: return 'bg-red-100 text-red-800'
     }
 }
 
@@ -1565,38 +1564,37 @@ function openAllRelaysModal() {
     const relayArray = Array.from(state.relays.values())
     tableBody.innerHTML = relayArray.map(relay => {
         const nodeId = relay.name || relay.id
-        // Check if nodeId already contains .shugur.net, if not add it
-        const endpoint = nodeId.includes('.shugur.net') ? `wss://${nodeId}` : `wss://${nodeId}.shugur.net`
+        const endpoint = relay.url || (nodeId.includes('.shugur.net') ? `wss://${nodeId}` : `wss://${nodeId}.shugur.net`);
         const location = relay.location || getLocationFromId(relay.id)
         const statusBadge = `<span class="px-2 py-1 text-xs rounded-full ${getStatusColor(relay.status)}">${relay.status || 'offline'}</span>`
         
         return `
             <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                     ${relay.name || relay.id.toUpperCase()}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${statusBadge}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
-                    <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-blue-600 dark:text-blue-400">${endpoint}</code>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <code class="bg-gray-100 px-2 py-1 rounded text-blue-600">${endpoint}</code>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${location}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${relay.connections?.toLocaleString() || '--'}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${relay.messagesProcessed?.toLocaleString() || '--'}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${relay.status === 'online' || relay.status === 'idle' ? `${Math.round(relay.responseTime || 0)}ms` : '--'}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${relay.status === 'online' || relay.status === 'idle' ? formatUptimeSeconds(relay.uptime || 0) : '--'}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     ${relay.loadPercentage !== undefined ? `${Math.round(relay.loadPercentage)}%` : '--'}
                 </td>
             </tr>

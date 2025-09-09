@@ -21,15 +21,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
+  @apply bg-gray-100;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  @apply bg-gray-300 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400 dark:bg-gray-500;
+  @apply bg-gray-400;
 }
 
 /* Pulse animation for status indicators */
@@ -65,11 +65,6 @@
   animation: shimmer 1.5s infinite;
 }
 
-.dark .shimmer {
-  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
-  background-size: 200% 100%;
-}
-
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -85,27 +80,27 @@
 }
 
 .status-badge.online {
-  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200;
+  @apply bg-green-100 text-green-800;
   box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
 }
 
 .status-badge.idle {
-  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200;
+  @apply bg-yellow-100 text-yellow-800;
   box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.2);
 }
 
 .status-badge.connecting {
-  @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200;
+  @apply bg-blue-100 text-blue-800;
   box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
 }
 
 .status-badge.offline {
-  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200;
+  @apply bg-red-100 text-red-800;
   box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.2);
 }
 
 .status-badge.warning {
-  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200;
+  @apply bg-yellow-100 text-yellow-800;
 }
 
 /* Metric cards hover effect - optimized */
@@ -118,13 +113,9 @@
   box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
-.dark .metric-card:hover {
-  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.25), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
-}
-
 /* Progress bar styles - enhanced */
 .progress-bar {
-  @apply w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700 overflow-hidden;
+  @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
 }
 
 .progress-fill {
@@ -206,16 +197,16 @@
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  @apply ring-2 ring-blue-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-900;
+  @apply ring-2 ring-blue-500 ring-offset-2 ring-offset-white;
 }
 
 /* Enhanced card styles */
 .relay-card {
-  @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 transition-all duration-200;
+  @apply bg-white rounded-xl shadow-sm border border-gray-200 transition-all duration-200;
 }
 
 .relay-card:hover {
-  @apply shadow-md border-gray-300 dark:border-gray-600;
+  @apply shadow-md border-gray-300;
   transform: translateY(-1px);
 }
 
@@ -231,7 +222,7 @@ canvas {
 
 /* Error states */
 .error-state {
-  @apply text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4;
+  @apply text-red-600 bg-red-50 border border-red-200 rounded-lg p-4;
 }
 
 /* Print styles */
