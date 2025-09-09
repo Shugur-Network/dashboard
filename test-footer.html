@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Footer Test</title>
+</head>
+<body>
+    <div id="footer-relay-list"></div>
+    <button id="view-all-button" class="hidden"></button>
+
+    <script type="module">
+        import './src/main.js';
+
+        // Mocking necessary parts of the state
+        const ALL_RELAY_NODES = [
+            { id: 'local', name: 'localhost:8080', url: 'ws://localhost:8080', isLocal: true },
+            { id: 'shu01', name: 'shu01.shugur.net', url: 'wss://shu01.shugur.net' }
+        ];
+        const state = {
+            relays: new Map(ALL_RELAY_NODES.map(node => [node.id, node]))
+        };
+
+        // Make them available globally for the functions in main.js
+        window.ALL_RELAY_NODES = ALL_RELAY_NODES;
+        window.state = state;
+
+        // This is the function we want to test
+        window.updateFooterRelayList();
+
+        // Verification
+        setTimeout(() => {
+            const footer = document.getElementById('footer-relay-list');
+            const localRelayElement = footer.querySelector('code');
+            if (localRelayElement && localRelayElement.textContent === 'ws://localhost:8080') {
+                console.log('Test PASSED: Local relay URL is correct.');
+                document.body.innerHTML += '<p style="color: green;">Test PASSED</p>';
+            } else {
+                console.error('Test FAILED: Local relay URL is incorrect.');
+                document.body.innerHTML += '<p style="color: red;">Test FAILED</p>';
+            }
+        }, 1000); // Wait a bit for the DOM to update
+    </script>
+</body>
+</html>
